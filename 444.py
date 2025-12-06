@@ -1,4 +1,5 @@
 import asyncio
+import random
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
 
@@ -32,6 +33,10 @@ async def cmd_help(message: types.Message):
     /random - Вывод случайного числа
     """
     await message.answer(help_text)
+
+@dp.message(Command("random"))
+async def cmd_random(message: types.Message):
+    await message.answer(str(random.randint(1, 10)))
     
 async def main():
     await dp.start_polling(bot)
